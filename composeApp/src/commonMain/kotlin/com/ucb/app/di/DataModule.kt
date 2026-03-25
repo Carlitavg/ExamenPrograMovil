@@ -11,11 +11,17 @@ import com.ucb.app.movie.domain.repository.MovieRepository
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
+import com.ucb.app.fakestore.data.datasource.StoreRemoteDatasource
+import com.ucb.app.fakestore.data.service.StoreService
+import com.ucb.app.fakestore.data.repository.StoreRepositoryImpl
+import com.ucb.app.fakestore.domain.repository.StoreRepository
+
 
 val dataModule = module {
     singleOf(::GitHubApiService).bind<GithubRemoteDataSource>()
     singleOf(::GithubRepositoryImpl).bind<GithubRepository>()
     singleOf(::MovieRepositoryImpl).bind<MovieRepository>()
     singleOf(::MovieService).bind<MovieRemoteDatasource>()
-
+    singleOf(::StoreService).bind<StoreRemoteDatasource>()
+    singleOf(::StoreRepositoryImpl).bind<StoreRepository>()
 }
